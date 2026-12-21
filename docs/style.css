@@ -80,6 +80,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--grid); padding-top: 12px;
 .controls button:hover { background: var(--page); }
 .model.wide { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: center; margin-top: 20px; }
 .model.wide > * { min-width: 0; }
+.model.wide p { margin-bottom: 8px; }
 .model.wide .stage { height: 480px; }
 @media (max-width: 760px) { .model.wide { grid-template-columns: 1fr; gap: 8px; } .model.wide .stage { height: 360px; } }
 @media (max-width: 760px) { .models { grid-template-columns: 1fr; } .model { padding: 16px 14px; } .stage { height: 360px; } }

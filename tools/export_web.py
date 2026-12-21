@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CAD = ROOT / "cad"
 OUT = ROOT / "docs" / "models"
-TOLERANCE, ANGLE = 0.12, 0.2    # mm, radians
+TOLERANCE, ANGLE = 0.06, 0.15    # mm, radians
 PALETTE = ["orange", "mediumseagreen", "hotpink", "gold", "lightslategray", "coral"]
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(CAD)]

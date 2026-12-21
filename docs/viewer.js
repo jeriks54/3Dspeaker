@@ -11,8 +11,14 @@ const EXPLODE = {
   classic: {
     body: [0, 0, 0], back_panel: [0, 250, 0], port_left: [0, 130, 0], port_right: [0, 130, 0],
     port_flare: [0, 130, -35], crossover_dummy: [0, 185, 0], woofer_dummy: [0, -130, 0], tweeter_dummy: [0, -90, 0]
+  },
+  vortex: {
+    body: [0, 80, 0], port: [0, 210, 0], foot: [0, 80, -70], foot_cover: [0, 80, -110], crossover_dummy: [0, -55, 0],
+    baffle: [0, -110, 0], woofer_dummy: [0, -210, 0], tweeter_dummy: [0, -190, 0]
   }
 };
+// Where each model is first seen from, and how close (1 = the whole model always fits)
+const VIEW = { classic: { from: [-0.62, -1, 0.38], near: 1.02 }, vortex: { from: [-1.25, -1, 0.42], near: 0.84 } };
 const CUT_X = 0.3; // mm, just off the middle, where the port halves meet
 const CREASE = 0.6; // radians: sharper edges than this stay sharp
 
@@ -39,6 +45,7 @@ async function load(name) {
 
 function setup(root) {
   const name = root.dataset.model;
+  const view = VIEW[name] || VIEW.classic;
   const stage = root.querySelector(".stage");
   const status = root.querySelector(".stage-status");
   const cut = root.querySelector("[data-cut]");
@@ -60,11 +67,10 @@ function setup(root) {
   const scene = new Scene();
   const camera = new PerspectiveCamera(28, 1, 10, 6000);
   camera.up.set(0, 0, 1);
-  scene.add(new HemisphereLight(0xffffff, 0x8a8a8a, 2.1));
-  const lamp = new DirectionalLight(0xffffff, 2.2);
-  lamp.position.set(-0.6, -1, 1.1);
+  scene.add(new HemisphereLight(0xffffff, 0x666666, 1.35));
+  const lamp = new DirectionalLight(0xffffff, 2.3);
   camera.add(lamp);
-  lamp.position.set(-0.5, 0.8, 1);
+  lamp.position.set(-0.5, 1.6, 0.1);
   scene.add(camera);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
@@ -87,8 +93,8 @@ function setup(root) {
     const size = box.getSize(new Vector3()), mid = box.getCenter(new Vector3());
     const r = size.length() / 2;
     const fit = Math.min(1, camera.aspect);
-    const dist = (r / Math.sin((camera.fov * Math.PI) / 360) / fit) * 1.02 * (1 + 0.8 * (Number(apart.value) / 100));
-    const dir = (fromCut ? new Vector3(-1, -0.42, 0.28) : new Vector3(-0.62, -1, 0.38)).normalize();
+    const dist = (r / Math.sin((camera.fov * Math.PI) / 360) / fit) * view.near * (1 + 1.1 * (Number(apart.value) / 100));
+    const dir = (fromCut ? new Vector3(-1, -0.42, 0.28) : new Vector3(...view.from)).normalize();
     controls.target.copy(mid);
     camera.position.copy(mid).addScaledVector(dir, dist);
     controls.minDistance = r * 0.8;
@@ -165,7 +171,7 @@ function setup(root) {
   cut.addEventListener("change", () => { update(); frame(cut.checked); });
   let zoom = 1;
   apart.addEventListener("input", () => {
-    const next = 1 + 0.8 * (Number(apart.value) / 100);
+    const next = 1 + 1.1 * (Number(apart.value) / 100);
     camera.position.sub(controls.target).multiplyScalar(next / zoom).add(controls.target);
     zoom = next;
     controls.update();

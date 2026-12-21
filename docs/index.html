@@ -13,7 +13,7 @@
     <div>
       <h1>3Dspeaker</h1>
       <p class="lead">A compact, passive 2-way desktop speaker with a 3D-printed cabinet. It is meant for calls and music during the day and movies at night, and for good value rather than the lowest price.</p>
-      <p class="status"><strong>Status: design stage.</strong> The drivers are chosen and the first cabinet is modelled. Nothing has been built or measured yet, so everything below is calculated or taken from datasheets.</p>
+      <p class="status"><strong>Status: design stage.</strong> The drivers are chosen and two cabinets are modelled. Nothing has been built or measured yet, so everything below is calculated or taken from datasheets.</p>
       <p><a href="https://github.com/jeriks54/3Dspeaker">Project on GitHub</a> · <a href="https://github.com/jeriks54/3Dspeaker/blob/main/docs/design.md">Full design notes</a></p>
     </div>
     <figure>
@@ -37,7 +37,7 @@
           <text x="370" y="52" text-anchor="middle">port</text>
         </g>
       </svg>
-      <figcaption>Front and side, to scale. The insides are simplified.</figcaption>
+      <figcaption>The Classic, front and side, to scale. The insides are simplified.</figcaption>
     </figure>
   </header>
 
@@ -59,29 +59,53 @@
   </section>
 
   <section id="designs">
-    <h2>The first design: Classic</h2>
-    <p>A traditional box, modelled in full with its sand-filled walls, port and a hidden place for the crossover. Drag to turn it around. The drivers and the crossover board are simplified stand-ins. A second, more unusual cabinet for the same drivers is being designed.</p>
+    <h2>Two designs</h2>
+    <p>Two cabinets for the same drivers, with nearly the same volume and port tuning. Both have sand-filled walls and a hidden place for the crossover. Drag to turn them around. The drivers and the crossover board are simplified stand-ins.</p>
     <article class="model wide" data-model="classic">
       <div>
         <div class="stage" tabindex="0" role="group" aria-label="3D model of the Classic design. Use the arrow keys to turn it."><p class="stage-status">Loading the 3D model…</p></div>
         <div class="controls"><label><input type="checkbox" data-cut> Cut open</label><label class="range">Take apart <input type="range" min="0" max="100" value="0" data-apart></label><button type="button" data-reset>Reset view</button></div>
       </div>
-      <table><tbody>
-        <tr><th scope="row">Outside</th><td>170 × 255 × 235 mm</td></tr>
-        <tr><th scope="row">Net volume</th><td>6.4 litres</td></tr>
-        <tr><th scope="row">Port</th><td>40 mm wide, 214 mm long, tuned to 49–50 Hz</td></tr>
-        <tr><th scope="row">Crossover</th><td>Room for a 130 × 90 mm board, 45 mm high, on the inside of the back panel</td></tr>
-        <tr><th scope="row">Back panel</th><td>Held by 8 screws. The port and crossover come out with it</td></tr>
-        <tr><th scope="row">Printing</th><td>Cabinet front down. Sand goes in through holes the back panel hides</td></tr>
-        <tr><th scope="row">Material</th><td>About 1.5–1.9 kg of PETG and 1.8 kg of sand per speaker</td></tr>
-        <tr><th scope="row">CAD file</th><td><a href="https://github.com/jeriks54/3Dspeaker/blob/main/cad/designs/classic.py">classic.py</a></td></tr>
-      </tbody></table>
+      <div>
+        <h3>Classic</h3>
+        <p>A traditional box with clean lines and a fine groove behind the front.</p>
+        <table><tbody>
+          <tr><th scope="row">Outside</th><td>170 × 255 × 235 mm</td></tr>
+          <tr><th scope="row">Net volume</th><td>6.4 litres</td></tr>
+          <tr><th scope="row">Port</th><td>40 mm wide, 214 mm long, tuned to 49–50 Hz</td></tr>
+          <tr><th scope="row">Crossover</th><td>Room for a 130 × 90 mm board, 45 mm high, on the inside of the back panel</td></tr>
+          <tr><th scope="row">Back panel</th><td>Held by 8 screws. The port and crossover come out with it</td></tr>
+          <tr><th scope="row">Printing</th><td>Cabinet front down. Sand goes in through holes the back panel hides</td></tr>
+          <tr><th scope="row">Material</th><td>About 1.5–1.9 kg of PETG and 1.8 kg of sand per speaker</td></tr>
+          <tr><th scope="row">CAD file</th><td><a href="https://github.com/jeriks54/3Dspeaker/blob/main/cad/designs/classic.py">classic.py</a></td></tr>
+        </tbody></table>
+      </div>
+    </article>
+    <article class="model wide" data-model="vortex">
+      <div>
+        <div class="stage" tabindex="0" role="group" aria-label="3D model of the Vortex design. Use the arrow keys to turn it."><p class="stage-status">Loading the 3D model…</p></div>
+        <div class="controls"><label><input type="checkbox" data-cut> Cut open</label><label class="range">Take apart <input type="range" min="0" max="100" value="0" data-apart></label><button type="button" data-reset>Reset view</button></div>
+      </div>
+      <div>
+        <h3>Vortex</h3>
+        <p>A seashell. Fourteen ridges twist back from an oval front to a trumpet, which is the port.</p>
+        <table><tbody>
+          <tr><th scope="row">Outside</th><td>217 × 278 × 275 mm</td></tr>
+          <tr><th scope="row">Net volume</th><td>6.2 litres</td></tr>
+          <tr><th scope="row">Port</th><td>36 mm wide, 196 mm long, tuned to about 50 Hz</td></tr>
+          <tr><th scope="row">Crossover</th><td>Room for the same board, standing behind the woofer</td></tr>
+          <tr><th scope="row">Access</th><td>The front comes off. Its 10 screws hide under the drivers</td></tr>
+          <tr><th scope="row">Printing</th><td>Shell front down. Sand goes in at the tail, before the port is glued on</td></tr>
+          <tr><th scope="row">Material</th><td>About 1.5–1.8 kg of PETG and 1.4 kg of sand per speaker</td></tr>
+          <tr><th scope="row">CAD file</th><td><a href="https://github.com/jeriks54/3Dspeaker/blob/main/cad/designs/vortex.py">vortex.py</a></td></tr>
+        </tbody></table>
+      </div>
     </article>
   </section>
 
   <section>
     <h2>Simulations</h2>
-    <p>All levels are for one speaker at 2.83 V and 1 m, radiating into half space, which is roughly a speaker close to a wall. A real room will change the bass. The box is simulated at 6.3 litres, close enough to the 6.4 of the finished model.</p>
+    <p>All levels are for one speaker at 2.83 V and 1 m, radiating into half space, which is roughly a speaker close to a wall. A real room will change the bass. The box is simulated at 6.3 litres, between the Vortex (6.2) and the Classic (6.4).</p>
 
     <article class="chart" id="bass">
       <h3>Bass: the port reaches lower, and EQ on the computer lower still</h3>
@@ -117,7 +141,7 @@
     <h2>What happens next</h2>
     <ol class="steps">
       <li class="done"><strong>Choose drivers and box size.</strong> Done</li>
-      <li><strong>Design the cabinets</strong> in CAD, sized for a 260 mm print bed. The Classic is modelled</li>
+      <li><strong>Design the cabinets</strong> in CAD, sized for a 260 mm print bed. Both are modelled</li>
       <li><strong>Print test pieces</strong> for driver fit and the sand-filled walls</li>
       <li><strong>Print and assemble</strong> the first cabinet</li>
       <li><strong>Measure</strong> each driver in the cabinet, on and off axis, plus impedance</li>

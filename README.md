@@ -4,7 +4,7 @@ A compact, passive 2-way desktop speaker with a 3D-printed, sand-filled PETG cab
 
 **[Home page with a 3D model and response curves](https://jeriks54.github.io/3Dspeaker/)** · [Design notes](docs/design.md)
 
-**Status:** design stage. The drivers are chosen and the first cabinet is modelled. Nothing has been built or measured yet.
+**Status:** design stage. The drivers are chosen and two cabinets are modelled, a traditional box (Classic) and a fluted shell (Vortex). Nothing has been built or measured yet.
 
 | | |
 |---|---|
@@ -17,7 +17,7 @@ A compact, passive 2-way desktop speaker with a 3D-printed, sand-filled PETG cab
 ## What is here
 
 - `docs/`: the home page and the design notes
-- `cad/`: the cabinet, as build123d code
+- `cad/`: the cabinets, as build123d code
 - `tools/`: exports the CAD models for the home page
 - `simulation/`: the bass and impedance simulation, plus driver curves traced from datasheets
 

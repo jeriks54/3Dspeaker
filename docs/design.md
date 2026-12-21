@@ -1,6 +1,6 @@
 # Design notes
 
-Status: **design stage** (22 December 2026). The first cabinet, the Classic, is modelled in CAD. Nothing has been built or measured. All performance figures are simulated or come from datasheets.
+Status: **design stage** (22 December 2026). Two cabinets, the Classic and the Vortex, are modelled in CAD. Nothing has been built or measured. All performance figures are simulated or come from datasheets.
 
 ## Goals
 
@@ -66,10 +66,42 @@ Known weak points:
 - There is 40 mm of free space straight ahead of the inner port mouth, but only about 28 mm sideways to the woofer.
 - Stiffness, sealing and insert strength are untested.
 
-The 3D model on the home page is made with `tools/export_web.py`:
+## Cabinet: Vortex
+
+CAD file: [`cad/designs/vortex.py`](../cad/designs/vortex.py). A seashell: an oval front grows into a shell with 14 leaning ridges, which twist 75° back to a raised tail and end in a trumpet, the port.
+
+| Printed part | Size (mm) | Print position |
+|---|---|---|
+| Body | 217 × 247 × 255 | Front rim on the bed |
+| Front | 202 × 15 × 252 | Back on the bed |
+| Port with trumpet | Ø99 × 195 | Trumpet on the bed |
+| Foot | 134 × 168 × 44 | Bottom on the bed |
+| Foot cover | 46 × 126 × 2 | Flat |
+
+- **Size:** 217 × 278 × 275 mm (W × H × D), clearly larger than the Classic. The round shape holds less air for its outside size.
+- **Volume:** 6.2 litres of air, measured in the model. The space taken by the woofer and the crossover parts is estimated.
+- **Port:** 36 mm bore, 196 mm long, flared at both ends, tuned to about 50 Hz. The air moves about 23% faster than in the Classic's 40 mm port, so port noise comes a little earlier.
+- **Crossover:** the same 130 × 90 × 45 mm space, on four brackets behind the woofer. The front comes off first. The board goes in upright, is turned, and is then lowered into place. This path is checked in CAD.
+- **Front screws:** ten M3 screws under the flanges of the drivers, so none show.
+- **Cable:** runs through the foot to binding posts at the back.
+- **Sand:** 0.86 litres, about 1.4 kg, poured in at the open tail. The port then closes the gap.
+
+Checked in CAD: every part is one valid solid, no parts overlap, and all fit a 256 mm bed.
+
+Known weak points:
+
+- The port is glued with silicone, so changing the tuning later means cutting it loose.
+- The sand layer is about 5 mm on average, against 6.8 mm in the Classic.
+- Parts of the shell lean out up to about 55° from vertical when printed, so a test print of a section is wise.
+- The shell is built by code rather than simple sketches. In CAAD it takes most of a minute to rebuild, and it is best changed through the numbers at the top of the file.
+- Changing the shape changes the volume, so the tuning has to be checked again.
+
+## 3D models on the home page
+
+The models are made with `tools/export_web.py`:
 
 ```
-uv run --python 3.12 --with build123d==0.13.0 tools/export_web.py classic
+uv run --python 3.12 --with build123d==0.13.0 tools/export_web.py classic vortex
 ```
 
 ## Simulation
@@ -126,7 +158,7 @@ Lower the overall (preamp) level by at least 6 dB to avoid digital clipping.
 ## Open questions
 
 - Skin thickness, ribs, sealing and sand filling, to be tested on a small sample
-- A second, more unusual cabinet design
+- Which of the two cabinets to build
 - How the tweeter mounts to the waveguide
 - Whether the SB26ADC is available. In December 2026 it was expected on 20 January 2027
 - Final crossover, after measurements
