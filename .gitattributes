@@ -5,3 +5,4 @@
 *.step -text
 *.stp -text
 *.FCStd binary
+*.bin binary

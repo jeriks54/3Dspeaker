@@ -13,13 +13,13 @@
     <div>
       <h1>3Dspeaker</h1>
       <p class="lead">A compact, passive 2-way desktop speaker with a 3D-printed cabinet. It is meant for calls and music during the day and movies at night, and for good value rather than the lowest price.</p>
-      <p class="status"><strong>Status: design stage.</strong> The drivers and the cabinet size are chosen. Nothing has been built or measured yet, so everything below is calculated or taken from datasheets.</p>
+      <p class="status"><strong>Status: design stage.</strong> The drivers are chosen and the first cabinet is modelled. Nothing has been built or measured yet, so everything below is calculated or taken from datasheets.</p>
       <p><a href="https://github.com/jeriks54/3Dspeaker">Project on GitHub</a> · <a href="https://github.com/jeriks54/3Dspeaker/blob/main/docs/design.md">Full design notes</a></p>
     </div>
     <figure>
-      <svg viewBox="-12 -10 470 300" role="img" aria-label="Scale drawing. Front: 165 by 255 millimetres with the tweeter waveguide above the woofer. Side: 235 millimetres deep with a curved port that exits at the back.">
+      <svg viewBox="-12 -10 470 300" role="img" aria-label="Scale drawing. Front: 170 by 255 millimetres with the tweeter waveguide above the woofer. Side: 235 millimetres deep with a curved port that exits at the back.">
         <g class="draw">
-          <rect x="0" y="0" width="165" height="255" rx="6"/>
+          <rect x="-2.5" y="0" width="170" height="255" rx="6"/>
           <ellipse cx="82.5" cy="49.5" rx="60.7" ry="44"/>
           <circle cx="82.5" cy="49.5" r="13" class="fill"/>
           <circle cx="82.5" cy="174.2" r="75.2"/>
@@ -31,13 +31,13 @@
           <path class="thin dash" d="M440 28H330a55 55 0 0 0-55 55v45M440 68H330a15 15 0 0 0-15 15v45"/>
         </g>
         <g class="dim">
-          <text x="82.5" y="274" text-anchor="middle">165 mm</text>
+          <text x="82.5" y="274" text-anchor="middle">170 mm</text>
           <text x="322.5" y="274" text-anchor="middle">235 mm</text>
           <text x="185" y="127" text-anchor="middle" transform="rotate(-90 185 127)">255 mm</text>
           <text x="370" y="52" text-anchor="middle">port</text>
         </g>
       </svg>
-      <figcaption>Front and side, to scale. The route of the port is only a sketch.</figcaption>
+      <figcaption>Front and side, to scale. The insides are simplified.</figcaption>
     </figure>
   </header>
 
@@ -49,18 +49,39 @@
         <tr><th scope="row">Woofer</th><td><a href="https://docs.soundimports.eu/5in-SB13PFCR25-8-data-sheet.pdf">SB Acoustics SB13PFCR25-8</a>, 5", 8 Ω</td></tr>
         <tr><th scope="row">Tweeter</th><td><a href="https://docs.soundimports.eu/pdf_SB%20Acoustics_SB26ADC-C000-4_1.pdf">SB Acoustics SB26ADC-C000-4</a>, 1" aluminium dome, 4 Ω</td></tr>
         <tr><th scope="row">Waveguide</th><td><a href="https://www.somasonus.net/sb-acoustics-sb26">Augerpro 4" for the SB26</a>, printed</td></tr>
-        <tr><th scope="row">Cabinet</th><td>165 × 255 × 235 mm, about 6.3 litres net</td></tr>
+        <tr><th scope="row">Cabinet</th><td>170 × 255 × 235 mm, about 6.4 litres net</td></tr>
         <tr><th scope="row">Walls</th><td>Two thin PETG skins with dry sand between them, 10 mm in total</td></tr>
-        <tr><th scope="row">Port</th><td>40 mm wide, about 210 mm long, tuned to 50 Hz, exits at the back</td></tr>
+        <tr><th scope="row">Port</th><td>40 mm wide, 214 mm long, tuned to about 50 Hz, exits at the back</td></tr>
         <tr><th scope="row">Crossover</th><td>Not designed yet. The goal is a simple one, somewhere around 2 kHz</td></tr>
         <tr><th scope="row">Driver cost</th><td>About €168 per pair of speakers (December 2026)</td></tr>
       </tbody>
     </table></div>
   </section>
 
+  <section id="designs">
+    <h2>The first design: Classic</h2>
+    <p>A traditional box, modelled in full with its sand-filled walls, port and a hidden place for the crossover. Drag to turn it around. The drivers and the crossover board are simplified stand-ins. A second, more unusual cabinet for the same drivers is being designed.</p>
+    <article class="model wide" data-model="classic">
+      <div>
+        <div class="stage" tabindex="0" role="group" aria-label="3D model of the Classic design. Use the arrow keys to turn it."><p class="stage-status">Loading the 3D model…</p></div>
+        <div class="controls"><label><input type="checkbox" data-cut> Cut open</label><label class="range">Take apart <input type="range" min="0" max="100" value="0" data-apart></label><button type="button" data-reset>Reset view</button></div>
+      </div>
+      <table><tbody>
+        <tr><th scope="row">Outside</th><td>170 × 255 × 235 mm</td></tr>
+        <tr><th scope="row">Net volume</th><td>6.4 litres</td></tr>
+        <tr><th scope="row">Port</th><td>40 mm wide, 214 mm long, tuned to 49–50 Hz</td></tr>
+        <tr><th scope="row">Crossover</th><td>Room for a 130 × 90 mm board, 45 mm high, on the inside of the back panel</td></tr>
+        <tr><th scope="row">Back panel</th><td>Held by 8 screws. The port and crossover come out with it</td></tr>
+        <tr><th scope="row">Printing</th><td>Cabinet front down. Sand goes in through holes the back panel hides</td></tr>
+        <tr><th scope="row">Material</th><td>About 1.5–1.9 kg of PETG and 1.8 kg of sand per speaker</td></tr>
+        <tr><th scope="row">CAD file</th><td><a href="https://github.com/jeriks54/3Dspeaker/blob/main/cad/designs/classic.py">classic.py</a></td></tr>
+      </tbody></table>
+    </article>
+  </section>
+
   <section>
     <h2>Simulations</h2>
-    <p>All levels are for one speaker at 2.83 V and 1 m, radiating into half space, which is roughly a speaker close to a wall. A real room will change the bass.</p>
+    <p>All levels are for one speaker at 2.83 V and 1 m, radiating into half space, which is roughly a speaker close to a wall. A real room will change the bass. The box is simulated at 6.3 litres, close enough to the 6.4 of the finished model.</p>
 
     <article class="chart" id="bass">
       <h3>Bass: the port reaches lower, and EQ on the computer lower still</h3>
@@ -96,7 +117,7 @@
     <h2>What happens next</h2>
     <ol class="steps">
       <li class="done"><strong>Choose drivers and box size.</strong> Done</li>
-      <li><strong>Design the cabinet</strong> in CAD, sized for a 260 mm print bed</li>
+      <li><strong>Design the cabinets</strong> in CAD, sized for a 260 mm print bed. The Classic is modelled</li>
       <li><strong>Print test pieces</strong> for driver fit and the sand-filled walls</li>
       <li><strong>Print and assemble</strong> the first cabinet</li>
       <li><strong>Measure</strong> each driver in the cabinet, on and off axis, plus impedance</li>
@@ -111,5 +132,6 @@
 </main>
 <script src="data.js"></script>
 <script src="charts.js"></script>
+<script type="module" src="viewer.js"></script>
 </body>
 </html>
