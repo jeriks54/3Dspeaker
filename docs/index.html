@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3Dspeaker: a 3D-printed 2-way desktop speaker</title>
+<meta name="description" content="An open project to design a compact, passive 2-way desktop speaker with a 3D-printed, sand-filled PETG cabinet.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>3Dspeaker</h1>
+      <p class="lead">A compact, passive 2-way desktop speaker with a 3D-printed cabinet. It is meant for calls and music during the day and movies at night, and for good value rather than the lowest price.</p>
+      <p class="status"><strong>Status: design stage.</strong> The drivers and the cabinet size are chosen. Nothing has been built or measured yet, so everything below is calculated or taken from datasheets.</p>
+      <p><a href="https://github.com/jeriks54/3Dspeaker">Project on GitHub</a> · <a href="https://github.com/jeriks54/3Dspeaker/blob/main/docs/design.md">Full design notes</a></p>
+    </div>
+    <figure>
+      <svg viewBox="-12 -10 470 300" role="img" aria-label="Scale drawing. Front: 165 by 255 millimetres with the tweeter waveguide above the woofer. Side: 235 millimetres deep with a curved port that exits at the back.">
+        <g class="draw">
+          <rect x="0" y="0" width="165" height="255" rx="6"/>
+          <ellipse cx="82.5" cy="49.5" rx="60.7" ry="44"/>
+          <circle cx="82.5" cy="49.5" r="13" class="fill"/>
+          <circle cx="82.5" cy="174.2" r="75.2"/>
+          <circle cx="82.5" cy="174.2" r="59"/>
+          <circle cx="82.5" cy="174.2" r="17" class="fill"/>
+          <rect x="205" y="0" width="235" height="255" rx="6"/>
+          <rect x="215" y="10" width="215" height="235" rx="3" class="thin"/>
+          <path class="thin" d="M205 99h5l25 14 0 19h41v84h-41v19l-25 14h-5M205 10h18v14h21v51h-21v14h-18"/>
+          <path class="thin dash" d="M440 28H330a55 55 0 0 0-55 55v45M440 68H330a15 15 0 0 0-15 15v45"/>
+        </g>
+        <g class="dim">
+          <text x="82.5" y="274" text-anchor="middle">165 mm</text>
+          <text x="322.5" y="274" text-anchor="middle">235 mm</text>
+          <text x="185" y="127" text-anchor="middle" transform="rotate(-90 185 127)">255 mm</text>
+          <text x="370" y="52" text-anchor="middle">port</text>
+        </g>
+      </svg>
+      <figcaption>Front and side, to scale. The route of the port is only a sketch.</figcaption>
+    </figure>
+  </header>
+
+  <section>
+    <h2>The plan</h2>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><th scope="row">Type</th><td>Passive 2-way, ported, for an external amplifier</td></tr>
+        <tr><th scope="row">Woofer</th><td><a href="https://docs.soundimports.eu/5in-SB13PFCR25-8-data-sheet.pdf">SB Acoustics SB13PFCR25-8</a>, 5", 8 Ω</td></tr>
+        <tr><th scope="row">Tweeter</th><td><a href="https://docs.soundimports.eu/pdf_SB%20Acoustics_SB26ADC-C000-4_1.pdf">SB Acoustics SB26ADC-C000-4</a>, 1" aluminium dome, 4 Ω</td></tr>
+        <tr><th scope="row">Waveguide</th><td><a href="https://www.somasonus.net/sb-acoustics-sb26">Augerpro 4" for the SB26</a>, printed</td></tr>
+        <tr><th scope="row">Cabinet</th><td>165 × 255 × 235 mm, about 6.3 litres net</td></tr>
+        <tr><th scope="row">Walls</th><td>Two thin PETG skins with dry sand between them, 10 mm in total</td></tr>
+        <tr><th scope="row">Port</th><td>40 mm wide, about 210 mm long, tuned to 50 Hz, exits at the back</td></tr>
+        <tr><th scope="row">Crossover</th><td>Not designed yet. The goal is a simple one, somewhere around 2 kHz</td></tr>
+        <tr><th scope="row">Driver cost</th><td>About €168 per pair of speakers (December 2026)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Simulations</h2>
+    <p>All levels are for one speaker at 2.83 V and 1 m, radiating into half space, which is roughly a speaker close to a wall. A real room will change the bass.</p>
+
+    <article class="chart" id="bass">
+      <h3>Bass: the port reaches lower, and EQ on the computer lower still</h3>
+      <p>The ported box is 3 dB down at 61 Hz, compared with 86 Hz for a sealed box of the same size. A 6 dB boost at 47 Hz, with a filter that protects the woofer below 35 Hz, moves that to about 46 Hz.</p>
+    </article>
+
+    <article class="chart" id="raw">
+      <h3>Both drivers with no crossover</h3>
+      <p>This is the raw material, not the finished sound. The crossover will hand over from woofer to tweeter around 2 kHz, turn the tweeter down to match, and remove the woofer's uneven top end.</p>
+      <p class="note">Woofer: box simulation up to 300 Hz, datasheet curve above 500 Hz, blended in between. Tweeter: datasheet curve without the waveguide, which will raise its lower range. The loss of bass and lower midrange from a small cabinet away from walls is not included.</p>
+    </article>
+
+    <article class="chart" id="imp">
+      <h3>Impedance of each driver</h3>
+      <p>The two woofer peaks are typical of a ported box, and the dip between them, near 50 Hz, is the port tuning. The tweeter's peak near 680 Hz is its own resonance.</p>
+      <p class="note">Woofer: simulated in the ported box, with the voice coil fitted to the datasheet. Tweeter: datasheet curve. The impedance of the finished speaker depends on the crossover.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Why it looks like this</h2>
+    <ul>
+      <li><strong>2-way instead of full range.</strong> A small full-range driver is simpler, but it narrows its sound in the treble and runs out of bass output for movies.</li>
+      <li><strong>A waveguide on the tweeter.</strong> It brings the tweeter's spread closer to the woofer's where they meet, which helps the sound away from the ideal seat. Printing makes it almost free.</li>
+      <li><strong>5" instead of 6".</strong> A 6" version needed about twice the outside volume, which was too big for a desk.</li>
+      <li><strong>A port instead of a passive radiator.</strong> In our simulations the passive radiators did not go lower in the same box, and they cost more. A long port can be curved to fit when it is printed.</li>
+      <li><strong>Sand instead of plaster.</strong> Sand damps vibration, needs no drying and can be emptied out again.</li>
+    </ul>
+    <p>The price for the size is that the speaker needs about 5 cm of free space behind it for the port.</p>
+  </section>
+
+  <section>
+    <h2>What happens next</h2>
+    <ol class="steps">
+      <li class="done"><strong>Choose drivers and box size.</strong> Done</li>
+      <li><strong>Design the cabinet</strong> in CAD, sized for a 260 mm print bed</li>
+      <li><strong>Print test pieces</strong> for driver fit and the sand-filled walls</li>
+      <li><strong>Print and assemble</strong> the first cabinet</li>
+      <li><strong>Measure</strong> each driver in the cabinet, on and off axis, plus impedance</li>
+      <li><strong>Design the crossover</strong> from those measurements</li>
+      <li><strong>Tune</strong> by measuring and listening</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Driver curves were traced from the SB Acoustics datasheets. The <a href="https://github.com/jeriks54/3Dspeaker/tree/main/simulation">simulation script</a> is in the repository. This project is not affiliated with SB Acoustics or Augerpro.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>
