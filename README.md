@@ -10,7 +10,8 @@ A compact, passive 2-way desktop speaker with a 3D-printed, sand-filled PETG cab
 |---|---|
 | Woofer | SB Acoustics SB13PFCR25-8, 5" |
 | Tweeter | SB Acoustics SB26ADC-C000-4, 1", in a printed waveguide |
-| Cabinet | 170 × 255 × 235 mm, about 6.4 litres net, ported at about 50 Hz |
+| Classic cabinet | 170 × 255 × 235 mm, 6.4 litres net, ported at about 50 Hz |
+| Vortex cabinet | 217 × 278 × 275 mm, 6.2 litres net, ported at about 50 Hz |
 | Bass (simulated) | -3 dB at 61 Hz, or 46 Hz with EQ on the computer |
 | Crossover | Not designed yet |
 
@@ -26,3 +27,16 @@ To update the curves after changing the design:
 ```
 uv run simulation/simulate.py
 ```
+
+To update the 3D models on the home page after changing a cabinet:
+
+```
+uv run --python 3.12 --with build123d==0.13.0 tools/export_web.py classic vortex
+```
+
+## Next steps
+
+1. Choose which cabinet to build first
+2. Print a small test piece: a sand-filled wall with part of the woofer opening
+3. Print and assemble one cabinet, then measure the drivers in it
+4. Design the crossover from the measurements
