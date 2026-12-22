@@ -146,6 +146,48 @@
     }).observe(plot);
   }
 
+  // Geyser page
+  if (D.geyser) {
+    const G = D.geyser, low = [20, 30, 40, 50, 70, 100, 150, 200, 300], lowSkip = [40, 70, 150];
+    chart("bass", {
+      f: G.f, x: [20, 300], y: [50, 90], step: 10, unit: "dB", unitTitle: "Level (dB)", ticks: low, skip: lowSkip,
+      label: "Simulated bass response from 20 to 300 hertz at a listening level of 80 decibels, with and without EQ.",
+      series: [
+        { name: "With EQ", color: "var(--blue)", data: G.eq },
+        { name: "Without EQ", color: "var(--muted)", data: G.raw }
+      ]
+    });
+    chart("limits", {
+      f: G.f, x: [20, 100], y: [70, 120], step: 10, unit: "dB", unitTitle: "Loudest level (dB)",
+      ticks: [20, 25, 30, 40, 50, 60, 80, 100], skip: [25, 60],
+      label: "Loudest clean level from 20 to 100 hertz for Geyser and two alternatives.",
+      series: [
+        { name: "Geyser", color: "var(--blue)", data: G.max },
+        { name: "With two passive radiators, about 70% bigger", color: "var(--orange)", data: G.max_pr },
+        { name: "With the cheaper Tang Band woofer", color: "var(--aqua)", data: G.max_w5 }
+      ]
+    });
+    const mid = [20, 50, 100, 200, 500, 1000];
+    chart("handover", {
+      f: G.f, x: [20, 1000], y: [50, 90], step: 10, unit: "dB", unitTitle: "Level (dB)", ticks: mid, skip: [],
+      label: "The woofer, the full-range driver and their sum from 20 to 1000 hertz, with the crossover at 280 hertz.",
+      series: [
+        { name: "Both together", color: "var(--muted)", data: G.sum },
+        { name: "Woofer", color: "var(--blue)", data: G.woofer },
+        { name: "Full range", color: "var(--orange)", data: G.fullrange }
+      ]
+    });
+    chart("imp", {
+      f: G.f, x: [20, 1000], y: [0, 30], step: 10, unit: "Ω", unitTitle: "Impedance (Ω)", ticks: mid, skip: [],
+      label: "Impedance of one woofer coil and of the full-range driver from 20 to 1000 hertz.",
+      series: [
+        { name: "Woofer, each coil", color: "var(--blue)", data: G.z_coil },
+        { name: "Full range", color: "var(--orange)", data: G.z_fullrange }
+      ]
+    });
+    return;
+  }
+
   const full = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
   const fullSkip = [50, 200, 500, 2000, 5000, 10000];
   chart("bass", {
