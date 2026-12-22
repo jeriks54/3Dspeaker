@@ -3,14 +3,18 @@ from math import pi
 from build123d import *
 from caad import color
 from params import (woofer_flange_d, woofer_flange_t, woofer_basket_d, woofer_bolt_circle,
-                    woofer_magnet_d, woofer_depth, tweeter_motor_d, tweeter_depth,
+                    woofer_magnet_d, woofer_depth, tweeter_motor_d, tweeter_opening_d, tweeter_terminal_w,
+                    tweeter_terminal_end, tweeter_cup_d, tweeter_cup_y, tweeter_depth,
+                    terminal_slot_d, terminal_slot_w,
                     wg_w, wg_h, wg_flange_t, wg_body_w, wg_body_h, wg_depth, wg_screws,
+                    wg_clamp_x, wg_clamp_hole, clamp_foam, clamp_t, clamp_d, clamp_bore_d, clamp_w,
+                    clamp_arm, clamp_hole_d, clamp_screw_l, clamp_washer_t,
                     clearance, skin, wall, insert_d, insert_depth, insert_m4_d,
                     port_d, xo_w, xo_h, xo_t)
 
 # Classic desktop speaker: X = width, front at y = 0, bottom at z = 0.
 # Print: body with the front on the bed, back panel with its outside on the bed,
-# port halves on their flat outer sides, port flare with the wide mouth up.
+# port halves on their flat outer sides, port flare with the wide mouth up, tweeter clamp flat.
 
 # Cabinet
 width = 170
@@ -90,6 +94,7 @@ rib_end = body_d - rim_t - flow_gap
 port_tube = port_d + 2 * port_wall
 port_end_z = port_z - port_bend_r - (port_length - (depth - port_drop_y - port_bend_r) - pi / 2 * port_bend_r)
 board_y = body_d - standoff_h
+clamp_y = tweeter_depth + clamp_foam                  # front of the tweeter clamp
 
 with BuildPart() as body:
     with BuildSketch(Plane.XZ, mode=Mode.PRIVATE) as sk_outer:
@@ -210,7 +215,9 @@ with BuildPart() as body:
     with BuildSketch(Plane.XZ, mode=Mode.PRIVATE) as sk_wg_body:
         with Locations((0, tweeter_z)):
             Ellipse(wg_body_w / 2 + clearance, wg_body_h / 2 + clearance)
-            Circle(tweeter_motor_d / 2 + 0.5)
+            Circle(tweeter_opening_d / 2)
+            SlotOverall(terminal_slot_d, terminal_slot_w, rotation=45)
+            SlotOverall(terminal_slot_d, terminal_slot_w, rotation=-45)
 
     extrude(sk_wg_body.sketch, amount=-(baffle_t + 1), mode=Mode.SUBTRACT)
 
@@ -356,6 +363,20 @@ with BuildPart() as port_flare:
 
 color(port_flare, "#c9682d")
 
+# Clamp that holds the tweeter against the waveguide, with a foam ring between it and the tweeter
+with BuildPart() as tweeter_clamp:
+    with BuildSketch(Plane.XZ.offset(-clamp_y), mode=Mode.PRIVATE) as sk_clamp:
+        with Locations((0, tweeter_z)):
+            Circle(clamp_d / 2)
+            SlotOverall(clamp_w, clamp_arm)
+            Circle(clamp_bore_d / 2, mode=Mode.SUBTRACT)
+        with Locations((-wg_clamp_x, tweeter_z), (wg_clamp_x, tweeter_z)):
+            Circle(clamp_hole_d / 2, mode=Mode.SUBTRACT)
+
+    extrude(sk_clamp.sketch, amount=-clamp_t)
+
+color(tweeter_clamp, "#c9682d")
+
 # Bought parts, simplified: for looks and for checking that everything fits
 with BuildPart() as woofer_dummy:
     with BuildSketch(Plane.XY.offset(woofer_z), mode=Mode.PRIVATE) as sk_w:
@@ -390,7 +411,25 @@ with BuildPart() as tweeter_dummy:
         with Locations((0, tweeter_z)):
             Circle(tweeter_motor_d / 2)
 
-    extrude(sk_t_motor.sketch, amount=-tweeter_depth)
+    extrude(sk_t_motor.sketch, amount=-tweeter_cup_y)
+
+    with BuildSketch(Plane.XZ, mode=Mode.PRIVATE) as sk_t_cup:
+        with Locations((0, tweeter_z)):
+            Circle(tweeter_cup_d / 2)
+
+    extrude(sk_t_cup.sketch, amount=-tweeter_depth)
+
+    with BuildSketch(Plane.XZ.offset(-(wg_depth + 0.5)), mode=Mode.PRIVATE) as sk_t_terminals:
+        with Locations((0, tweeter_z)):
+            Rectangle(tweeter_terminal_w, 3, rotation=45)
+
+    extrude(sk_t_terminals.sketch, amount=-(tweeter_terminal_end - wg_depth - 0.5))
+
+    with BuildSketch(Plane.XZ.offset(-(wg_depth - wg_clamp_hole)), mode=Mode.PRIVATE) as sk_t_holes:
+        with Locations((-wg_clamp_x, tweeter_z), (wg_clamp_x, tweeter_z)):
+            Circle(2)
+
+    extrude(sk_t_holes.sketch, amount=-wg_clamp_hole, mode=Mode.SUBTRACT)
 
     with BuildSketch(Plane.XZ, mode=Mode.PRIVATE) as sk_horn1:
         with Locations((0, tweeter_z)):
@@ -410,6 +449,27 @@ with BuildPart() as tweeter_dummy:
         Sphere(13)
 
 color(tweeter_dummy, "#3a3a3d")
+
+with BuildPart() as clamp_screws_dummy:                 # M4 x 50 with washers
+    with BuildSketch(Plane.XZ.offset(-(clamp_y + clamp_t + clamp_washer_t - clamp_screw_l)), mode=Mode.PRIVATE) as sk_c_shank:
+        with Locations((-wg_clamp_x, tweeter_z), (wg_clamp_x, tweeter_z)):
+            Circle(2)
+
+    extrude(sk_c_shank.sketch, amount=-clamp_screw_l)
+
+    with BuildSketch(Plane.XZ.offset(-(clamp_y + clamp_t)), mode=Mode.PRIVATE) as sk_c_washer:
+        with Locations((-wg_clamp_x, tweeter_z), (wg_clamp_x, tweeter_z)):
+            Circle(4.5)
+
+    extrude(sk_c_washer.sketch, amount=-clamp_washer_t)
+
+    with BuildSketch(Plane.XZ.offset(-(clamp_y + clamp_t + clamp_washer_t)), mode=Mode.PRIVATE) as sk_c_head:
+        with Locations((-wg_clamp_x, tweeter_z), (wg_clamp_x, tweeter_z)):
+            Circle(3.5)
+
+    extrude(sk_c_head.sketch, amount=-4)
+
+color(clamp_screws_dummy, "#b9bcc0")
 
 with BuildPart() as crossover_dummy:
     with BuildSketch(Plane.XZ.offset(-board_y), mode=Mode.PRIVATE) as sk_board:

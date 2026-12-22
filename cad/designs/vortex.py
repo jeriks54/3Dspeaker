@@ -2,8 +2,11 @@ from math import atan2, cos, pi, radians, sin, sqrt
 
 from build123d import *
 from caad import color
-from params import (clearance, insert_d, insert_depth, insert_m4_d, skin, tweeter_depth, tweeter_motor_d,
-                    wg_body_h, wg_body_w, wg_depth, wg_flange_t, wg_h, wg_screws, wg_w, woofer_basket_d,
+from params import (clamp_arm, clamp_bore_d, clamp_d, clamp_foam, clamp_hole_d, clamp_screw_l, clamp_t, clamp_w,
+                    clamp_washer_t, clearance, insert_d, insert_depth, insert_m4_d, skin, terminal_slot_d,
+                    terminal_slot_w, tweeter_cup_d, tweeter_cup_y, tweeter_depth, tweeter_motor_d,
+                    tweeter_opening_d, tweeter_terminal_end, tweeter_terminal_w, wg_body_h, wg_body_w,
+                    wg_clamp_hole, wg_clamp_x, wg_depth, wg_flange_t, wg_h, wg_screws, wg_w, woofer_basket_d,
                     woofer_bolt_circle, woofer_depth, woofer_flange_d, woofer_flange_t, woofer_magnet_d,
                     xo_h, xo_t, xo_w)
 
@@ -147,6 +150,16 @@ def oval_y(z, y, w, h, t):
     return Solid.extrude(Face(Wire([rim])), Vector(0, t, 0))
 
 
+def bar_y(z, y, w, h, t, angle=0):
+    """A bar with round ends in the front plane, from y to y + t, turned by `angle` degrees."""
+    a, u, r = radians(angle), (w - h) / 2, h / 2
+    p1, p2, end1, p3, p4, end2 = [Vector(p * cos(a) - q * sin(a), y, z + p * sin(a) + q * cos(a))
+                                  for p, q in ((-u, -r), (u, -r), (u + r, 0), (u, r), (-u, r), (-u - r, 0))]
+    rim = Wire([Edge.make_line(p1, p2), Edge.make_three_point_arc(p2, end1, p3),
+                Edge.make_line(p3, p4), Edge.make_three_point_arc(p4, end2, p1)])
+    return Solid.extrude(Face(rim), Vector(0, t, 0))
+
+
 # Screws that hold the front on. They sit under the drivers' flanges, so none show.
 hidden_r = 68.0
 front_screws = [(hidden_r * cos(radians(a)), z_woofer + hidden_r * sin(radians(a)), woofer_flange_t)
@@ -186,7 +199,7 @@ for x, z, _ in front_screws:
     lugs.append(Solid.make_box(50, baffle_t + frame_t, 16, spot).cut(
         axis_y(0, z_woofer, -1, woofer_basket_d / 2 + 1.2, 60),
         oval_y(z_tweeter, -1, wg_body_w + 2.4, wg_body_h + 2.4, 60),
-        axis_y(0, z_tweeter, -1, tweeter_motor_d / 2 + 1, 60)))
+        axis_y(0, z_tweeter, -1, tweeter_opening_d / 2 + 0.5, 60)))
 
 # Brackets for the crossover board; their front edges slope so they print without support.
 brackets = []
@@ -237,7 +250,10 @@ with BuildPart() as baffle:
 
     add(oval_y(z_tweeter, 0, wg_body_w + 1.6, wg_body_h + 1.6, baffle_t), mode=Mode.SUBTRACT)
 
-    add(axis_y(0, z_tweeter, 0, tweeter_motor_d / 2 + 0.7, baffle_t), mode=Mode.SUBTRACT)
+    add(axis_y(0, z_tweeter, 0, tweeter_opening_d / 2 + 0.2, baffle_t), mode=Mode.SUBTRACT)
+
+    for a in (45, -45):                                  # slots that let the tweeter's terminals pass
+        add(bar_y(z_tweeter, 0, terminal_slot_d, terminal_slot_w, baffle_t, a), mode=Mode.SUBTRACT)
 
     for x, z in wg_screws:
         add(axis_y(x, z_tweeter + z, wg_flange_t, insert_d / 2, insert_depth), mode=Mode.SUBTRACT)
@@ -335,6 +351,22 @@ with BuildPart() as foot_cover:
 color(foot_cover, "#2b2e33")
 
 
+# Holds the tweeter against the waveguide, with a foam ring between it and the tweeter
+clamp_y = tweeter_depth + clamp_foam
+
+with BuildPart() as tweeter_clamp:
+    add(axis_y(0, z_tweeter, clamp_y, clamp_d / 2, clamp_t))
+
+    add(bar_y(z_tweeter, clamp_y, clamp_w, clamp_arm, clamp_t))
+
+    add(axis_y(0, z_tweeter, clamp_y, clamp_bore_d / 2, clamp_t), mode=Mode.SUBTRACT)
+
+    for x in (-wg_clamp_x, wg_clamp_x):
+        add(axis_y(x, z_tweeter, clamp_y, clamp_hole_d / 2, clamp_t), mode=Mode.SUBTRACT)
+
+color(tweeter_clamp, "#e9e1d0")
+
+
 # ---- Bought parts, simplified, to check the fit ----
 with BuildPart() as woofer_dummy:
     r1, r2, r3 = woofer_flange_d / 2, woofer_basket_d / 2, woofer_magnet_d / 2
@@ -359,7 +391,14 @@ with BuildPart() as tweeter_dummy:
 
     add(oval_y(z_tweeter, 0, wg_body_w, wg_body_h, wg_depth))
 
-    add(axis_y(0, z_tweeter, 0, tweeter_motor_d / 2, tweeter_depth))
+    add(axis_y(0, z_tweeter, 0, tweeter_motor_d / 2, tweeter_cup_y))
+
+    add(axis_y(0, z_tweeter, 0, tweeter_cup_d / 2, tweeter_depth))
+
+    add(bar_y(z_tweeter, wg_depth + 0.5, tweeter_terminal_w, 3, tweeter_terminal_end - wg_depth - 0.5, 45))
+
+    for x in (-wg_clamp_x, wg_clamp_x):
+        add(axis_y(x, z_tweeter, wg_depth - wg_clamp_hole, 2, wg_clamp_hole), mode=Mode.SUBTRACT)
 
     horn = [Wire([Edge.make_ellipse(w / 2, h / 2, Plane((0, y, z_tweeter), x_dir=(1, 0, 0), z_dir=(0, 1, 0)))])
             for w, h, y in ((110, 77, -0.01), (72, 55, 5), (42, 38, 11), (30, 30, 16))]
@@ -370,6 +409,16 @@ with BuildPart() as tweeter_dummy:
         Sphere(16)
 
 color(tweeter_dummy, "#b8652f")
+
+
+with BuildPart() as clamp_screws_dummy:                  # M4 x 50 with washers
+    for x in (-wg_clamp_x, wg_clamp_x):
+        head = clamp_y + clamp_t + clamp_washer_t
+        add(axis_y(x, z_tweeter, head - clamp_screw_l, 2, clamp_screw_l))
+        add(axis_y(x, z_tweeter, clamp_y + clamp_t, 4.5, clamp_washer_t))
+        add(axis_y(x, z_tweeter, head, 3.5, 4))
+
+color(clamp_screws_dummy, "#b9bcc0")
 
 
 with BuildPart() as crossover_dummy:
