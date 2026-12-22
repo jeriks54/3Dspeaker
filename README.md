@@ -15,6 +15,17 @@ A compact, passive 2-way desktop speaker with a 3D-printed, sand-filled PETG cab
 | Bass (simulated) | -3 dB at 61 Hz, or 46 Hz with EQ on the computer |
 | Crossover | Not designed yet |
 
+## Second speaker: Geyser
+
+A small active speaker, 176 × 176 × 223 mm, with the amplifier inside, designed to be 3 dB down at 30 Hz at normal listening levels. Design stage, nothing built.
+**[Page with a 3D model](https://jeriks54.github.io/3Dspeaker/geyser.html)** · [Design notes](docs/geyser.md)
+
+```
+uv run simulation/geyser.py
+uv run --python 3.12 --with build123d==0.13.0 tools/check_geyser.py
+uv run --python 3.12 --with build123d==0.13.0 tools/export_web.py geyser
+```
+
 ## What is here
 
 - `docs/`: the home page and the design notes
