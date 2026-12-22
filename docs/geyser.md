@@ -36,7 +36,7 @@ Prices including VAT, seen 22 December 2026, before shipping.
 | Power supply | €64.49 | [Voelkner](https://www.voelkner.de/products/902513/Mean-Well-GST220A48-R7B-Tischnetzteil-Festspannung-48-V-DC-4.6A-220W.html) |
 | **Total** | **about €449** | |
 
-Filament, screws, inserts, sockets and wire are not included. A second speaker driven from the same amplifier would add about €205 in drivers. Each woofer then gets one channel instead of two, which costs about 1 dB at 30 Hz per speaker.
+Filament, screws, inserts, sockets and wire are not included. Delivery of the power supply from Voelkner to Sweden has not been checked. A second speaker driven from the same amplifier would add about €205 in drivers. Each woofer then gets one channel instead of two, which costs about 1 dB at 30 Hz per speaker.
 
 ## Why it is built this way
 
@@ -83,6 +83,8 @@ CAD file: [`cad/designs/geyser.py`](../cad/designs/geyser.py). Check it with `to
 | Rear cover | 155 × 46 × 100 | Standing |
 
 At most 1.4 kg of PETG, if printed solid. The shell is 5.5 mm thick with 1.2 mm deep flutes. A round shell is stiff against the air pressure inside, so there is no sand.
+
+A 0.6 mm nozzle should suit it: the structural walls are 4 mm or thicker, and the smallest details are the 1.2 mm flutes and the screw holes.
 
 Checked in CAD: every part is one valid solid, no parts overlap, and both fit a 256 mm bed.
 
