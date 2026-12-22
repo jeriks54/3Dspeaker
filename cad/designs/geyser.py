@@ -8,13 +8,13 @@ from caad import color
 # chamber in front and the amplifier bay behind. All other air belongs to the woofer.
 # Print: body standing on its floor, cover standing on its lower edge.
 
-# Woofer: Dayton Audio Epique E150HE-44 (datasheet; magnet diameter is a guess on the safe side)
+# Woofer: Dayton Audio Epique E150HE-44 (datasheet; magnet from the audioXpress test)
 sub_flange_d = 152.0
 sub_flange_t = 5.5
 sub_basket_d = 126.5
 sub_bolt_circle = 140.0
 sub_depth = 105.0            # behind the flange's rear face
-sub_magnet_d = 122.0         # not in the datasheet text: measure before printing
+sub_magnet_d = 122.0         # 121 plus 1 mm
 sub_magnet_h = 52.0
 
 # Full-range driver: Peerless TC9FD18-08

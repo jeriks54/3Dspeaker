@@ -6,7 +6,9 @@ Status: **first version, design stage** (22 December 2026). Nothing has been bui
 
 The smallest printed active speaker that still plays down to 30 Hz, is fun to listen to and is good value. The budget may be higher than for the first speaker if it buys better sound in a smaller box.
 
-Not specified, so assumed: one speaker first (a second can follow for stereo), normal room listening rather than parties, PETG on the same Anycubic Kobra X.
+On 22 December 2026 Jonas chose the smallest size over louder deep bass or a lower price.
+
+Not specified, so assumed: one speaker first (a second can follow for stereo), and PETG on the same Anycubic Kobra X.
 
 ## Specification
 
@@ -90,7 +92,8 @@ Checked in CAD: every part is one valid solid, no parts overlap, and both fit a 
 
 ## Check before printing
 
-- **Woofer magnet diameter:** not found in the datasheet text. The model allows 122 mm. The 2.0 litres assumes that the woofer itself takes 0.75 litres.
+- **Woofer volume:** the 2.0 litres assumes that the woofer itself takes 0.75 litres. The magnet fits: it is 121 mm across, according to [audioXpress](https://audioxpress.com/article/test-bench-the-e150he-44-5-5-full-range-subwoofer-from-the-dayton-audio-epique-line), and the model allows 122 mm.
+- **JAB6 inputs:** the [connection guide](https://www.boomaudio.de/media/pdf/50/05/37/JAB6_ConnectionGuide.pdf) ties line input J3 to channels 3 and 4, and J1 to channels 1 and 2 with Bluetooth off. This speaker needs one signal on three channels, so the routing in the processor has to be tested.
 - **JAB6 height and hole positions:** not found. The model allows 50 mm of height, and takes the hole spacing from a board of the same size (Dayton KABD-4100).
 - **JAB6 heat:** idle power and cooling needs are unknown. Test the board on the bench first.
 - **Supports:** the roof over the two lower pockets needs supports. They can be pulled out through the front and rear openings.
