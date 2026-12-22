@@ -72,8 +72,8 @@ Calculated for the simulated box, at 48 kHz. Measure and adjust.
 - **Bass EQ** (Linkwitz transform, 87.6 Hz Q 0.87 to 30 Hz Q 0.707): b0 1.003830024, b1 -1.994387765, b2 0.990688742, a1 -1.994445576, a2 0.994460955, for the form with a0 = 1 and the feedback terms subtracted. The boost is about 15 dB at 30 Hz.
 - **High-pass** at about 20 Hz, to stop inaudible movement.
 - **Limiter on the woofer channels:** needed, not optional. 180 W in total for both coils, so that the 220 W supply does not shut down. A limiter that lowers only the deepest bass as the volume goes up will sound best.
-- **Crossover:** Linkwitz-Riley 4th order at 280 Hz, with a delay for the different positions of the two drivers.
-- **Full range:** the small chamber gives it a resonance near 250 Hz, which needs an EQ cut.
+- **Crossover:** Linkwitz-Riley 4th order at 280 Hz on the woofer, with a delay for the different positions of the two drivers.
+- **Full range** (Linkwitz transform, 247 Hz Q 1.89 to 280 Hz Q 0.707): b0 0.983014799, b1 -1.948315208, b2 0.966319473, a1 -1.948170099, a2 0.949479381. Its own roll-off in the chamber then serves as half of the crossover, so add only a 2nd order Butterworth high-pass at 280 Hz.
 
 ## Cabinet
 

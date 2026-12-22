@@ -4,59 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geyser: a tiny active speaker that reaches 30 Hz</title>
-<meta name="description" content="A 3D-printed active speaker of 5.2 litres outside, designed to play down to 30 Hz.">
+<meta name="description" content="A 3D-printed active speaker, 176 mm wide and 223 mm tall, designed to play down to 30 Hz.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <h1>Geyser</h1>
-  <p class="lead">A 3D-printed active speaker, 176 mm wide and 223 mm tall, designed to play down to 30 Hz. The woofer fires straight up, the full-range driver faces you, and the amplifier is inside.</p>
-  <p class="status"><strong>Status: first version.</strong> Nothing has been built or measured. All figures are simulated or from datasheets.</p>
-  <p><a href="index.html">The first speaker</a> · <a href="https://github.com/jeriks54/3Dspeaker/blob/main/docs/geyser.md">Design notes</a></p>
+  <header class="hero">
+    <div>
+      <h1>Geyser</h1>
+      <p class="lead">A very small active speaker with a 3D-printed cabinet, designed to play down to 30 Hz. The woofer fires straight up, a full-range driver faces you, and the amplifier is inside.</p>
+      <p class="status"><strong>Status: design stage.</strong> The drivers and amplifier are chosen and the cabinet is modelled. Nothing has been built or measured yet, so everything below is calculated or taken from datasheets.</p>
+      <p><a href="index.html">The first speaker</a> · <a href="https://github.com/jeriks54/3Dspeaker">Project on GitHub</a> · <a href="https://github.com/jeriks54/3Dspeaker/blob/main/docs/geyser.md">Full design notes</a></p>
+    </div>
+    <figure>
+      <svg viewBox="-12 -12 424 268" role="img" aria-label="Scale drawing. Front: a round speaker 176 millimetres wide and 223 tall, with the full-range driver near the bottom. Section: the woofer hangs from the top. Below it are the full-range driver's chamber in front and the amplifier bay behind.">
+        <g class="draw">
+          <rect x="0" y="0" width="176" height="222.5" rx="4"/>
+          <rect x="212" y="0" width="176" height="222.5" rx="4"/>
+          <path class="thin" d="M1.1 9V217.5M4.3 9V217.5M9.6 9V217.5M16.8 9V217.5M25.8 9V217.5M36.3 9V217.5M48.0 9V217.5M60.8 9V217.5M74.2 9V217.5M88.0 9V217.5M101.8 9V217.5M115.2 9V217.5M128.0 9V217.5M139.7 9V217.5M150.2 9V217.5M159.2 9V217.5M166.4 9V217.5M171.7 9V217.5M174.9 9V217.5"/>
+          <path style="fill:var(--surface)" d="M39.5 151.5A50.5 50.5 0 1 1 39.5 179.5A50.5 50.5 0 0 1 39.5 151.5Z"/>
+          <circle cx="88" cy="165.5" r="38"/>
+          <circle cx="88" cy="165.5" r="10" class="fill"/>
+          <path d="M224 5.5L224 0L240 -0.5L256 0.5L300 4.5L344 0.5L360 -0.5L376 0L376 5.5L363 5.5L363 15.5L359 43.5L361 58.5L361 110.5L239 110.5L239 58.5L241 43.5L237 15.5L237 5.5Z"/>
+          <path class="thin" d="M234 217.5L284 217.5L284 123.5L234 123.5Z"/>
+          <path class="thin" d="M307 217.5L382 217.5L382 123.5L307 123.5Z"/>
+          <path class="thin" d="M224 207.5L228 207.5L248 184.5L248 195.5L267 195.5L267 135.5L248 135.5L248 146.5L228 123.5L224 123.5Z"/>
+          <path class="thin" d="M313 213.5L315 213.5L315 195.5L351 195.5L351 140.5L315 140.5L315 124.5L313 124.5Z"/>
+        </g>
+        <g class="dim">
+          <text x="88" y="244" text-anchor="middle">176 mm</text>
+          <text x="300" y="244" text-anchor="middle">Cut through the middle</text>
+          <text x="194" y="111" text-anchor="middle" transform="rotate(-90 194 111)">223 mm</text>
+          <text x="300" y="72" text-anchor="middle">woofer</text>
+          <text x="344" y="211" text-anchor="middle">amplifier</text>
+        </g>
+      </svg>
+      <figcaption>Front and section, to scale. The bought parts are simplified.</figcaption>
+    </figure>
+  </header>
 
   <section>
+    <h2>The plan</h2>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><th scope="row">Type</th><td>Active 2-way, sealed, with digital EQ</td></tr>
+        <tr><th scope="row">Woofer</th><td><a href="https://www.soundimports.eu/dayton-audio-e150he-44.html">Dayton Audio Epique E150HE-44</a>, 5.5", moves 14.7 mm each way</td></tr>
+        <tr><th scope="row">Full range</th><td><a href="https://www.soundimports.eu/en/peerless-by-tymphany-tc9fd18-08.html">Peerless TC9FD18-08</a>, 3.5", 8 Ω</td></tr>
+        <tr><th scope="row">Amplifier</th><td><a href="https://www.soundimports.eu/en/sure-electronics-aa-ja33288.html">Wondom JAB6</a>, 4 channels, with a sound processor, Bluetooth and line in</td></tr>
+        <tr><th scope="row">Power</th><td>External 48 V, 220 W supply</td></tr>
+        <tr><th scope="row">Cabinet</th><td>Ø176 × 223 mm, about 5.2 litres outside</td></tr>
+        <tr><th scope="row">Air inside</th><td>About 2.0 litres for the woofer and 0.4 for the full range</td></tr>
+        <tr><th scope="row">Crossover</th><td>In the amplifier's processor, at about 280 Hz</td></tr>
+        <tr><th scope="row">Bass</th><td>3 dB down at 30 Hz with EQ, and up to about 87 dB at 30 Hz</td></tr>
+        <tr><th scope="row">Cost</th><td>About €449 for one speaker (December 2026): drivers, amplifier, its programmer and the power supply. Shipping, filament and small parts are extra</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="design">
+    <h2>The design</h2>
+    <p>Drag to turn it around, cut it open or take it apart. The drivers and the amplifier board are simplified stand-ins.</p>
     <article class="model wide" data-model="geyser">
       <div>
-        <div class="stage" tabindex="0" role="group" aria-label="3D model of the Geyser. Use the arrow keys to turn it."><p class="stage-status">Loading the 3D model…</p></div>
+        <div class="stage" tabindex="0" role="group" aria-label="3D model of Geyser. Use the arrow keys to turn it."><p class="stage-status">Loading the 3D model…</p></div>
         <div class="controls"><label><input type="checkbox" data-cut> Cut open</label><label class="range">Take apart <input type="range" min="0" max="100" value="0" data-apart></label><button type="button" data-reset>Reset view</button></div>
       </div>
       <div>
-        <h3>What is in it</h3>
+        <h3>Geyser</h3>
+        <p>A fluted cylinder with the woofer as its lid. The upper half and the gaps around the pockets hold the woofer's air.</p>
         <table><tbody>
-          <tr><th scope="row">Outside</th><td>Ø176 × 223 mm, about 5.2 litres</td></tr>
-          <tr><th scope="row">Woofer</th><td>Dayton Audio Epique E150HE-44, 5.5", 14.7 mm of travel each way</td></tr>
-          <tr><th scope="row">Full range</th><td>Peerless TC9FD18-08, 3.5", from about 280 Hz up</td></tr>
-          <tr><th scope="row">Amplifier</th><td>Wondom JAB6, 4 channels, with sound processing and Bluetooth</td></tr>
-          <tr><th scope="row">Power</th><td>External 48 V, 220 W supply</td></tr>
-          <tr><th scope="row">Box</th><td>Sealed, about 2.0 litres for the woofer and 0.4 for the full range</td></tr>
-          <tr><th scope="row">Printing</th><td>Two parts, standing up. At most 1.4 kg of PETG</td></tr>
+          <tr><th scope="row">Shell</th><td>5.5 mm thick and round, which makes it stiff without sand</td></tr>
+          <tr><th scope="row">Front pocket</th><td>A closed chamber, so the woofer cannot push on the full-range driver</td></tr>
+          <tr><th scope="row">Rear pocket</th><td>A ventilated bay for the amplifier, sealed off from the woofer</td></tr>
+          <tr><th scope="row">Access</th><td>The rear cover comes off with 6 screws. Both drivers come out from the outside</td></tr>
+          <tr><th scope="row">Printing</th><td>Two parts, both standing up. The roofs of the two pockets need supports</td></tr>
+          <tr><th scope="row">Material</th><td>At most 1.4 kg of PETG</td></tr>
+          <tr><th scope="row">CAD file</th><td><a href="https://github.com/jeriks54/3Dspeaker/blob/main/cad/designs/geyser.py">geyser.py</a></td></tr>
         </tbody></table>
       </div>
     </article>
   </section>
 
   <section>
-    <h2>How loud it can play the bass</h2>
-    <article class="chart">
-      <h3>3 dB down at 30 Hz, and up to about 87 dB there</h3>
-      <p>The small box makes the bass fall away early. The built-in processing boosts it back by about 15 dB at 30 Hz. That works until the power supply or the cone reaches its limit, which is the top curve.</p>
-      <img src="geyser-bass.svg" alt="Line chart from 20 to 200 Hz. With EQ the response is 3 dB down at 30 Hz. The loudest clean bass is about 87 dB at 30 Hz, 93 at 40 and 98 at 50." style="width:100%;height:auto;display:block">
-      <div class="scroll"><table>
-        <thead><tr><th>Frequency</th><th>Loudest</th><th>Cone travel</th><th>Limited by</th></tr></thead>
-        <tbody>
-          <tr><td>25 Hz</td><td>84 dB</td><td>9.8 mm</td><td>Power</td></tr>
-          <tr><td>30 Hz</td><td>87 dB</td><td>10.2 mm</td><td>Power</td></tr>
-          <tr><td>40 Hz</td><td>93 dB</td><td>11.3 mm</td><td>Power</td></tr>
-          <tr><td>50 Hz</td><td>98 dB</td><td>13.1 mm</td><td>Power</td></tr>
-          <tr><td>63 Hz</td><td>103 dB</td><td>14.7 mm</td><td>Cone travel</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Simulated for one speaker at 1 m, close to a wall or floor, in short bursts. Room effects are not included. They usually lift the lowest bass.</p>
+    <h2>Simulations</h2>
+    <p>All levels are for one speaker at 1 m, radiating into half space, which is roughly a speaker close to a wall. A real room will change the bass, and usually lifts the lowest notes.</p>
+
+    <article class="chart" id="bass">
+      <h3>Bass: EQ brings it down to 30 Hz</h3>
+      <p>In such a small box the woofer's bass falls away below about 90 Hz. The processor lifts it again, by about 15 dB at 30 Hz. That leaves it 3 dB down at 30 Hz.</p>
+      <p class="note">Drawn at a normal listening level of 80 dB.</p>
+    </article>
+
+    <article class="chart" id="limits">
+      <h3>The price of the size: how loud the deep bass can go</h3>
+      <p>Geyser reaches about 87 dB at 30 Hz, 93 at 40 and 98 at 50. Up to about 55 Hz the power supply sets the limit, and above that the woofer's travel. When you play louder, the processor has to hold back the deepest bass.</p>
+      <p class="note">Short bursts. The passive radiator version has 3 litres of air. The Tang Band woofer saves about €115, but is rated for 40 W against 200 W.</p>
+    </article>
+
+    <article class="chart" id="handover">
+      <h3>The two drivers hand over at 280 Hz</h3>
+      <p>The woofer plays only the bass, so it does not matter that it points up. The full-range driver covers voices and everything above on its own.</p>
+      <p class="note">The filters as planned, with the woofer and the full range corrected for their boxes. Assumes that the delay between them is set. The chart stops at 1 kHz, because the full range's treble has to be measured.</p>
+    </article>
+
+    <article class="chart" id="imp">
+      <h3>Impedance: what the amplifier sees</h3>
+      <p>The woofer has two coils, each on its own amplifier channel. The peaks are the resonances of the drivers in their boxes, at about 88 and 247 Hz.</p>
+      <p class="note">Calculated without the inductance of the coils, which raises both curves towards the right.</p>
     </article>
   </section>
 
-  <footer><p>This project is not affiliated with Dayton Audio, Peerless or Wondom.</p></footer>
+  <section>
+    <h2>Why it looks like this</h2>
+    <ul>
+      <li><strong>Sealed instead of a port.</strong> A 40 mm port tuned to 30 Hz in this box would have to be about 2 metres long.</li>
+      <li><strong>Sealed instead of passive radiators.</strong> They would add about 4 dB at 30 Hz, but also about €126 and 70% more size.</li>
+      <li><strong>The woofer on top.</strong> Its frame sets the width of the speaker. Pointing up, it needs no free space behind the speaker. The drawback is that dust and drinks can fall on it.</li>
+      <li><strong>The amplifier behind the full-range driver.</strong> That space is there anyway, so the amplifier does not make the speaker bigger.</li>
+      <li><strong>A separate full-range driver.</strong> The woofer's large movements would otherwise disturb voices.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What happens next</h2>
+    <ol class="steps">
+      <li class="done"><strong>Choose drivers, amplifier and box size.</strong> Done</li>
+      <li class="done"><strong>Model the cabinet</strong> for a 256 mm print bed. Done</li>
+      <li><strong>Measure the amplifier board.</strong> Its height, hole positions and heat are not in the datasheets</li>
+      <li><strong>Test the amplifier</strong> on the bench, including one signal on three channels</li>
+      <li><strong>Adjust the model, print and assemble</strong> one speaker</li>
+      <li><strong>Measure</strong> both drivers in the cabinet, and check that it is airtight</li>
+      <li><strong>Set the processor:</strong> EQ, crossover, delay and the limiter that protects the woofer</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Driver data comes from the manufacturers' datasheets and shop pages. The <a href="https://github.com/jeriks54/3Dspeaker/blob/main/simulation/geyser.py">simulation script</a> is in the repository. This project is not affiliated with Dayton Audio, Peerless, Tang Band or Wondom.</p>
+  </footer>
 </main>
+<script src="geyser-data.js"></script>
+<script src="charts.js"></script>
 <script type="module" src="viewer.js"></script>
 </body>
 </html>
