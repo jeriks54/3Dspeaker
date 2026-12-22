@@ -75,6 +75,24 @@ Calculated for the simulated box, at 48 kHz. Measure and adjust.
 - **Crossover:** Linkwitz-Riley 4th order at 280 Hz on the woofer, with a delay for the different positions of the two drivers.
 - **Full range** (Linkwitz transform, 247 Hz Q 1.89 to 280 Hz Q 0.707): b0 0.983014799, b1 -1.948315208, b2 0.966319473, a1 -1.948170099, a2 0.949479381. Its own roll-off in the chamber then serves as half of the crossover, so add only a 2nd order Butterworth high-pass at 280 Hz.
 
+## Amplifier board
+
+Wondom JAB6 (AA-JA33288), from the maker's [connection guide](https://www.boomaudio.de/media/pdf/50/05/37/JAB6_ConnectionGuide.pdf) and [Audiophonics](https://www.audiophonics.fr/en/amplifier-boards/wondom-aa-ja33288-jab6-p-22461.html). Not tested.
+
+| Connector | Use in Geyser |
+|---|---|
+| J21, power, 32 to 48 V | From the 48 V supply. Use both + and both - pins |
+| J20, channels 1 and 2 | Full range on 1, because these two have the least noise. 2 is free |
+| J19, channels 3 and 4 | One woofer coil each, same polarity |
+| J3, line input | Goes to the ADAU1701 and mixes with Bluetooth |
+| J1, line input | Not used, because it turns Bluetooth off. The guide says to short its DET. and INR1 pins for Bluetooth |
+| J13, programming | ICP5 programmer |
+
+- Set the switch SW1 on the ADAU1701 to "S.S." to run a SigmaStudio program. Its default program there is for 2.1, so Geyser needs its own.
+- The board detects the output mode from the speaker cables, so use the 4.0 wiring.
+- The guide recommends a 600 W supply (Mean Well LRS-600-48). Geyser uses 220 W with a 180 W limiter on the woofer.
+- The fan starts at 55 °C. Keep the Bluetooth antenna away from metal.
+
 ## Cabinet
 
 CAD file: [`cad/designs/geyser.py`](../cad/designs/geyser.py). Check it with `tools/check_geyser.py`.
