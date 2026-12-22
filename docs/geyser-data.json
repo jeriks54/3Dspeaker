@@ -1,0 +1,103 @@
+{
+ "vb_l": 2.0,
+ "fc_hz": 87.6,
+ "qtc": 0.87,
+ "ref_2v83_db": 83.5,
+ "boost_30hz_db": 15.3,
+ "boost_20hz_db": 17.7,
+ "linkwitz_b0_b1_b2_a1_a2": [
+  1.003830024,
+  -1.994387765,
+  0.990688742,
+  -1.994445576,
+  0.994460955
+ ],
+ "max": {
+  "25": {
+   "db": 83.8,
+   "limit": "power",
+   "mm": 9.8,
+   "w": 180
+  },
+  "30": {
+   "db": 87.3,
+   "limit": "power",
+   "mm": 10.2,
+   "w": 180
+  },
+  "35": {
+   "db": 90.4,
+   "limit": "power",
+   "mm": 10.6,
+   "w": 180
+  },
+  "40": {
+   "db": 93.2,
+   "limit": "power",
+   "mm": 11.3,
+   "w": 180
+  },
+  "50": {
+   "db": 98.4,
+   "limit": "power",
+   "mm": 13.1,
+   "w": 180
+  },
+  "63": {
+   "db": 103.4,
+   "limit": "cone travel",
+   "mm": 14.7,
+   "w": 121
+  },
+  "80": {
+   "db": 107.5,
+   "limit": "cone travel",
+   "mm": 14.7,
+   "w": 27
+  },
+  "100": {
+   "db": 110.3,
+   "limit": "voltage",
+   "mm": 12.9,
+   "w": 49
+  }
+ },
+ "alternatives_30hz": {
+  "E150 sealed 2.0 l, as designed": {
+   "db": 87.3,
+   "limit": "power",
+   "w": 180
+  },
+  "E150 sealed 2.0 l, one channel": {
+   "db": 86.2,
+   "limit": "voltage",
+   "w": 139
+  },
+  "E150 sealed 3.0 l": {
+   "db": 90.3,
+   "limit": "power",
+   "w": 180
+  },
+  "E150 + 2 passive radiators, 3.0 l": {
+   "db": 91.6,
+   "limit": "power",
+   "w": 180
+  },
+  "E150 + 2 passive radiators, 5.0 l": {
+   "db": 95.8,
+   "limit": "power",
+   "w": 180
+  },
+  "Tang Band W5-1138SMF sealed 2.0 l": {
+   "db": 86.4,
+   "limit": "cone travel",
+   "w": 161
+  }
+ },
+ "pr_mass_each_g": {
+  "3.0": 313,
+  "5.0": 218
+ },
+ "port_40mm_length_m": 2.07,
+ "air_spring_volume_change_pct": 4.8
+}

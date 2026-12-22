@@ -15,10 +15,14 @@ const EXPLODE = {
   vortex: {
     body: [0, 80, 0], port: [0, 210, 0], foot: [0, 80, -70], foot_cover: [0, 80, -110], crossover_dummy: [0, -55, 0],
     baffle: [0, -110, 0], woofer_dummy: [0, -210, 0], tweeter_dummy: [0, -190, 0]
+  },
+  geyser: {
+    body: [0, 0, 0], cover: [0, 190, 0], amp_dummy: [0, 110, 0], woofer_dummy: [0, 0, 150], fullrange_dummy: [0, -90, 0]
   }
 };
 // Where each model is first seen from, and how close (1 = the whole model always fits)
-const VIEW = { classic: { from: [-0.62, -1, 0.38], near: 1.02 }, vortex: { from: [-1.25, -1, 0.42], near: 0.84 } };
+const VIEW = { classic: { from: [-0.62, -1, 0.38], near: 1.02 }, vortex: { from: [-1.25, -1, 0.42], near: 0.84 },
+  geyser: { from: [-0.6, -1, 0.62], near: 0.95 } };
 const CUT_X = 0.3; // mm, just off the middle, where the port halves meet
 const CREASE = 0.6; // radians: sharper edges than this stay sharp
 

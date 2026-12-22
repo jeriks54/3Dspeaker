@@ -1,6 +1,6 @@
 """Export the CAD designs as compact meshes for the 3D viewer on the home page.
 
-    uv run --python 3.12 --with build123d==0.13.0 tools/export_web.py [classic vortex ...]
+    uv run --python 3.12 --with build123d==0.13.0 tools/export_web.py [classic vortex geyser ...]
 
 Writes docs/models/<design>.json (parts, colours, sizes) and <design>.bin
 (int16 positions and uint32 triangle indices).
@@ -66,5 +66,5 @@ def export(name):
     print(f"{name}: {len(entries)} parts, {sum(e['triangles'] for e in entries)} triangles, {len(blob)/1e6:.2f} MB")
 
 
-for design in sys.argv[1:] or ["classic", "vortex"]:
+for design in sys.argv[1:] or ["classic", "vortex", "geyser"]:
     export(design)

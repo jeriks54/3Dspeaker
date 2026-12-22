@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geyser: a tiny active speaker that reaches 30 Hz</title>
+<meta name="description" content="A 3D-printed active speaker of 5.2 litres outside, designed to play down to 30 Hz.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Geyser</h1>
+  <p class="lead">A 3D-printed active speaker, 176 mm wide and 223 mm tall, designed to play down to 30 Hz. The woofer fires straight up, the full-range driver faces you, and the amplifier is inside.</p>
+  <p class="status"><strong>Status: first version.</strong> Nothing has been built or measured. All figures are simulated or from datasheets.</p>
+  <p><a href="index.html">The first speaker</a> · <a href="https://github.com/jeriks54/3Dspeaker/blob/main/docs/geyser.md">Design notes</a></p>
+
+  <section>
+    <article class="model wide" data-model="geyser">
+      <div>
+        <div class="stage" tabindex="0" role="group" aria-label="3D model of the Geyser. Use the arrow keys to turn it."><p class="stage-status">Loading the 3D model…</p></div>
+        <div class="controls"><label><input type="checkbox" data-cut> Cut open</label><label class="range">Take apart <input type="range" min="0" max="100" value="0" data-apart></label><button type="button" data-reset>Reset view</button></div>
+      </div>
+      <div>
+        <h3>What is in it</h3>
+        <table><tbody>
+          <tr><th scope="row">Outside</th><td>Ø176 × 223 mm, about 5.2 litres</td></tr>
+          <tr><th scope="row">Woofer</th><td>Dayton Audio Epique E150HE-44, 5.5", 14.7 mm of travel each way</td></tr>
+          <tr><th scope="row">Full range</th><td>Peerless TC9FD18-08, 3.5", from about 280 Hz up</td></tr>
+          <tr><th scope="row">Amplifier</th><td>Wondom JAB6, 4 channels, with sound processing and Bluetooth</td></tr>
+          <tr><th scope="row">Power</th><td>External 48 V, 220 W supply</td></tr>
+          <tr><th scope="row">Box</th><td>Sealed, about 2.0 litres for the woofer and 0.4 for the full range</td></tr>
+          <tr><th scope="row">Printing</th><td>Two parts, standing up. At most 1.4 kg of PETG</td></tr>
+        </tbody></table>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>How loud it can play the bass</h2>
+    <article class="chart">
+      <h3>3 dB down at 30 Hz, and up to about 87 dB there</h3>
+      <p>The small box makes the bass fall away early. The built-in processing boosts it back by about 15 dB at 30 Hz. That works until the power supply or the cone reaches its limit, which is the top curve.</p>
+      <img src="geyser-bass.svg" alt="Line chart from 20 to 200 Hz. With EQ the response is 3 dB down at 30 Hz. The loudest clean bass is about 87 dB at 30 Hz, 93 at 40 and 98 at 50." style="width:100%;height:auto;display:block">
+      <div class="scroll"><table>
+        <thead><tr><th>Frequency</th><th>Loudest</th><th>Cone travel</th><th>Limited by</th></tr></thead>
+        <tbody>
+          <tr><td>25 Hz</td><td>84 dB</td><td>9.8 mm</td><td>Power</td></tr>
+          <tr><td>30 Hz</td><td>87 dB</td><td>10.2 mm</td><td>Power</td></tr>
+          <tr><td>40 Hz</td><td>93 dB</td><td>11.3 mm</td><td>Power</td></tr>
+          <tr><td>50 Hz</td><td>98 dB</td><td>13.1 mm</td><td>Power</td></tr>
+          <tr><td>63 Hz</td><td>103 dB</td><td>14.7 mm</td><td>Cone travel</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Simulated for one speaker at 1 m, close to a wall or floor, in short bursts. Room effects are not included. They usually lift the lowest bass.</p>
+    </article>
+  </section>
+
+  <footer><p>This project is not affiliated with Dayton Audio, Peerless or Wondom.</p></footer>
+</main>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
