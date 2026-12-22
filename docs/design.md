@@ -41,6 +41,46 @@ SoundImports prices including VAT, December 2026.
 
 Crossover parts, terminals, wire, damping material, screws, filament and sand are not included.
 
+## Mounting the tweeter
+
+This is the same in both cabinets. The tweeter's round front plate comes off and the printed waveguide takes its place. The plate is 100 mm across and does not fit through the opening in the front. A printed clamp then holds the tweeter against the back of the waveguide.
+
+Parts for one speaker, besides the tweeter:
+
+| Part | Number |
+|---|---|
+| Waveguide, printed from the file "4" SB26 w/PS" (with phase shield) | 1 |
+| Tweeter clamp, printed (about 20 cm³, 25 g if solid) | 1 |
+| M4 × 50 mm machine screw | 2 |
+| M4 washer, 9 mm wide | 2 |
+| Soft foam, 2 mm thick, for a ring of 56 mm outside and 32 mm inside | 1 |
+| M3 heat-set insert and M3 screw, for the waveguide itself | 6 |
+
+An M4 tap makes the threads cleaner, but is not strictly needed.
+
+### Taking the front plate off
+
+Test the tweeter first. A shop may refuse a return once it has been opened. Builders describe the job as easy and fully reversible.
+
+1. Undo the four hex screws round the dome. The plate often lifts off together with the dome, which is normal.
+2. The dome sits on a thin inner plate, which is pressed into the front plate but not glued. Work a butter knife gently round the edge until they part. Keep the dome, the coil behind it and the thin wires untouched.
+3. Slide the coil straight back into the magnet.
+4. Keep the front plate and its screws.
+
+This works for the SB26ADC. The similar SB26STCN has its front plate glued on and cannot be used.
+
+### Fitting it to the waveguide
+
+1. Cut M4 threads in the two holes in the back of the waveguide, 88.9 mm apart. Without a tap, drive a screw in slowly and back it out again.
+2. Set the tweeter on the waveguide. Four small pegs go into the holes where the front plate's screws were. Any of the four positions works.
+3. Connect the wires now, while the terminals are easy to reach.
+4. Lay the foam ring and the clamp on the back of the tweeter. Tighten the two screws evenly until the foam is squeezed to about half and the tweeter cannot move. Do not go further, because the tweeter's rear cup is thin plastic.
+5. Put the whole unit in from the front, with the terminals in two of the four slots in the opening. Fix it with the six M3 screws.
+
+The screws reach about 8 mm into the waveguide and stop about 2 mm short of the bottom of the holes. The clamp and screws end 62 mm behind the front.
+
+Checked in CAD for both cabinets: the clamp touches nothing else, and the assembled unit passes through the opening. The tweeter's inner sizes were scaled from the datasheet drawing, and the width of its terminals is assumed to be 3 mm. Measure both on the real tweeter before printing the front.
+
 ## Cabinet: Classic
 
 CAD file: [`cad/designs/classic.py`](../cad/designs/classic.py), with shared sizes in [`cad/params.py`](../cad/params.py). It is made for [CAAD](https://caad.vercel.app) and build123d 0.13.
@@ -51,6 +91,7 @@ CAD file: [`cad/designs/classic.py`](../cad/designs/classic.py), with shared siz
 | Back panel | 170 × 255 × 18 | Outside on the bed |
 | Port, two halves | 126 × 132 × 23 each | On the flat outer side |
 | Port flare | Ø58 × 14 | Wide mouth up |
+| Tweeter clamp | 100 × 60 × 8 | Flat |
 
 - **Volume:** 6.4 litres of air behind the drivers, measured in the model after subtracting the drivers, port, brace and crossover parts.
 - **Crossover:** a 130 × 90 mm board with parts up to 45 mm high, on four standoffs on the inside of the back panel. The panel, port and board come out together.
@@ -77,6 +118,7 @@ CAD file: [`cad/designs/vortex.py`](../cad/designs/vortex.py). A seashell: an ov
 | Port with trumpet | Ø99 × 195 | Trumpet on the bed |
 | Foot | 134 × 168 × 44 | Bottom on the bed |
 | Foot cover | 46 × 126 × 2 | Flat |
+| Tweeter clamp | 100 × 60 × 8 | Flat |
 
 - **Size:** 217 × 278 × 275 mm (W × H × D), clearly larger than the Classic. The round shape holds less air for its outside size.
 - **Volume:** 6.2 litres of air, measured in the model. The space taken by the woofer and the crossover parts is estimated.
@@ -153,13 +195,14 @@ Lower the overall (preamp) level by at least 6 dB to avoid digital clipping.
 | 5" woofer, not 6" | A 6" version needed about 19 litres outside, too big for a desk |
 | Port, not passive radiator | The passive radiators we simulated did not go lower in the same volume, and cost more |
 | Sand, not plaster | Damps better, needs no drying, and can be removed |
+| Tweeter held by a clamp | The waveguide has two holes meant for it, and the tweeter can be taken out again |
 | EQ on the computer | Extends the bass at no cost. The speaker also works without it |
 
 ## Open questions
 
 - Skin thickness, ribs, sealing and sand filling, to be tested on a small sample
 - Which of the two cabinets to build
-- How the tweeter mounts to the waveguide
+- Whether the tweeter clamp and the slots for its terminals fit the real tweeter
 - Whether the SB26ADC is available. In December 2026 it was expected on 20 January 2027
 - Final crossover, after measurements
 
@@ -168,4 +211,6 @@ Lower the overall (preamp) level by at least 6 dB to avoid digital clipping.
 - [SB13PFCR25-8 datasheet](https://docs.soundimports.eu/5in-SB13PFCR25-8-data-sheet.pdf)
 - [SB26ADC-C000-4 datasheet](https://docs.soundimports.eu/pdf_SB%20Acoustics_SB26ADC-C000-4_1.pdf)
 - [Augerpro waveguides for the SB26](https://www.somasonus.net/sb-acoustics-sb26). No licence is stated there, so the files are linked and not included in this repository
+- Removing the tweeter's front plate: [a builder's account](https://www.diyaudio.com/community/threads/open-source-waveguides-for-cnc-3d-printing.318190/page-130), [advice from the waveguide's designer](https://www.diyaudio.com/community/goto/post?id=6397648)
+- [The clamp bar and M4 holes, and the glued SB26STCN](https://www.diyaudio.com/community/goto/post?id=6832066)
 - [Anycubic Kobra X](https://store.anycubic.com/products/kobra-x)
