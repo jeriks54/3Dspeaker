@@ -50,7 +50,7 @@
         <tr><th scope="row">Type</th><td>Active 2-way, sealed, with digital EQ</td></tr>
         <tr><th scope="row">Woofer</th><td><a href="https://www.soundimports.eu/dayton-audio-e150he-44.html">Dayton Audio Epique E150HE-44</a>, 5.5", moves 14.7 mm each way</td></tr>
         <tr><th scope="row">Full range</th><td><a href="https://www.soundimports.eu/en/peerless-by-tymphany-tc9fd18-08.html">Peerless TC9FD18-08</a>, 3.5", 8 Ω</td></tr>
-        <tr><th scope="row">Amplifier</th><td><a href="https://www.soundimports.eu/en/sure-electronics-aa-ja33288.html">Wondom JAB6</a>, 4 channels, with a sound processor, Bluetooth and line in</td></tr>
+        <tr><th scope="row">Amplifier</th><td><a href="https://www.soundimports.eu/en/sure-electronics-aa-ja33288.html">Wondom JAB6</a>, 4 channels, with a sound processor, Bluetooth and line in. <a href="#amplifier">More about it</a></td></tr>
         <tr><th scope="row">Power</th><td>External 48 V, 220 W supply</td></tr>
         <tr><th scope="row">Cabinet</th><td>Ø176 × 223 mm, about 5.2 litres outside</td></tr>
         <tr><th scope="row">Air inside</th><td>About 2.0 litres for the woofer and 0.4 for the full range</td></tr>
@@ -83,6 +83,48 @@
         </tbody></table>
       </div>
     </article>
+  </section>
+
+  <section id="amplifier">
+    <h2>The amplifier board</h2>
+    <p>The <a href="https://www.soundimports.eu/en/sure-electronics-aa-ja33288.html">Wondom JAB6</a> (AA-JA33288) does the work of a Bluetooth receiver, a sound processor and a four-channel amplifier on one board of 122 × 91 mm. It sits upright in the rear bay, with its fan and heatsink facing the air slots in the cover.</p>
+    <figure>
+      <svg viewBox="0 0 480 216" style="max-width:640px" role="img" aria-label="How it is connected. Bluetooth or line in goes to the processor, which feeds four amplifier channels. Channels 3 and 4 drive the two woofer coils, channel 1 drives the full-range driver and channel 2 is free. A 48 volt supply powers the amplifiers.">
+        <g class="draw"><path class="thin" d="M114 32H172M114 107H142V46H172M114 177H172M232 62V100M292 120H322V88H352M292 140H352M292 160H322V192H352"/><rect x="2" y="14" width="112" height="46" rx="5" style="fill:var(--surface)"/><rect x="2" y="84" width="112" height="46" rx="5" style="fill:var(--surface)"/><rect x="2" y="154" width="112" height="46" rx="5" style="fill:var(--surface)"/><rect x="172" y="2" width="120" height="60" rx="5" style="fill:var(--surface)"/><rect x="172" y="100" width="120" height="100" rx="5" style="fill:var(--surface)"/><rect x="352" y="68" width="126" height="40" rx="5" style="fill:var(--surface)"/><rect x="352" y="120" width="126" height="40" rx="5" style="fill:var(--surface)"/><rect x="352" y="172" width="126" height="40" rx="5" style="fill:var(--surface)"/></g>
+        <g class="dim"><text x="58" y="34" text-anchor="middle" style="fill:var(--ink)">Bluetooth</text><text x="58" y="51" text-anchor="middle">on the board</text><text x="58" y="104" text-anchor="middle" style="fill:var(--ink)">Line in</text><text x="58" y="121" text-anchor="middle">3.5 mm</text><text x="58" y="174" text-anchor="middle" style="fill:var(--ink)">48 V supply</text><text x="58" y="191" text-anchor="middle">outside</text><text x="232" y="29" text-anchor="middle" style="fill:var(--ink)">Processor</text><text x="232" y="46" text-anchor="middle">EQ and crossover</text><text x="232" y="147" text-anchor="middle" style="fill:var(--ink)">Amplifiers</text><text x="232" y="164" text-anchor="middle">4 channels</text><text x="415" y="92" text-anchor="middle" style="fill:var(--ink)">Woofer, coil 1</text><text x="415" y="144" text-anchor="middle" style="fill:var(--ink)">Woofer, coil 2</text><text x="415" y="196" text-anchor="middle" style="fill:var(--ink)">Full range</text><text x="326" y="82" text-anchor="middle">3</text><text x="336" y="135" text-anchor="middle">4</text><text x="326" y="208" text-anchor="middle">1</text></g>
+      </svg>
+      <figcaption>Planned connections. The numbers are amplifier channels, and channel 2 is free.</figcaption>
+    </figure>
+    <div class="scroll" style="margin-top:16px"><table>
+      <tbody>
+        <tr><th scope="row">Amplifier chips</th><td>Two Texas Instruments TPA3255, class D. Rated at 4 × 300 W into 4 Ω at 48 V</td></tr>
+        <tr><th scope="row">Processor</th><td>Analog Devices ADAU1701, for EQ, crossover, delay and limiter</td></tr>
+        <tr><th scope="row">Inputs</th><td>Bluetooth, analogue line in and I2S digital</td></tr>
+        <tr><th scope="row">Supply</th><td>32 to 48 V DC. More than 48 V can damage it</td></tr>
+        <tr><th scope="row">Noise</th><td>About 55 µV on channels 1 and 2, and 147 µV on 3 and 4, according to <a href="https://www.audiophonics.fr/en/amplifier-boards/wondom-aa-ja33288-jab6-p-22461.html">Audiophonics</a></td></tr>
+        <tr><th scope="row">Protection</th><td>Against short circuit, too much current, too high voltage and overheating</td></tr>
+        <tr><th scope="row">Cooling</th><td>Heatsink with a 4-speed fan that starts at 55 °C</td></tr>
+        <tr><th scope="row">In the box</th><td>Speaker, power, line-in and I2S cables, and a Bluetooth antenna</td></tr>
+        <tr><th scope="row">Price</th><td>€149.95 at SoundImports, €124.90 at Audiophonics (December 2026)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="margin-top:28px">How Geyser uses it</h3>
+    <ul>
+      <li><strong>Two channels for the woofer.</strong> It has two 4 Ω coils. Giving each its own channel gets more power into it than one channel could. Both must be connected the same way round.</li>
+      <li><strong>The quietest channel for the full range.</strong> Hiss is easiest to hear from the driver that plays the treble, so it gets channel 1.</li>
+      <li><strong>Far below its rating.</strong> The processor limits the woofer to 180 W in total, which is what the 220 W power supply can feed. Wondom suggests a 600 W supply for full power, which this speaker does not need.</li>
+      <li><strong>Programmed once.</strong> The settings are made on a computer in SigmaStudio and sent through an ICP5 programmer (€29.95). They are then stored on the board. A small switch on the processor has to be set to “S.S.” to use them.</li>
+      <li><strong>Antenna inside.</strong> The plastic cabinet lets Bluetooth through, but the antenna should sit away from the woofer's magnet and other metal.</li>
+    </ul>
+
+    <h3 style="margin-top:28px">Still to find out</h3>
+    <ul>
+      <li><strong>Height and screw holes.</strong> We found neither. The model leaves 50 mm for the height and borrows the hole positions from a similar board of the same size.</li>
+      <li><strong>One signal on three channels.</strong> The line inputs are split: one belongs to channels 1 and 2 and turns Bluetooth off, the other belongs to 3 and 4 and mixes with Bluetooth. The processor should be able to send one signal to all, but this has to be tested.</li>
+      <li><strong>Heat and fan noise.</strong> Its power use when idle is not stated, and the fan may be audible in a quiet room.</li>
+    </ul>
+    <p class="note">Sources: Wondom's <a href="https://www.boomaudio.de/media/pdf/50/05/37/JAB6_ConnectionGuide.pdf">connection guide</a> and the two shops above. We have not tested the board.</p>
   </section>
 
   <section>
